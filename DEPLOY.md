@@ -6,7 +6,7 @@ Use macOS 10.12 - 10.13 for better backwards compability.
 
 2. Get the latest LTS from here: https://www.qt.io/offline-installers and install
 
-3. `git clone --recursive -b v0.X.Y.Z --depth 1 https://github.com/monero-project/monero-gui` 
+3. `git clone --recursive --branch main https://github.com/zerqavon/zerqavon-wallet-gui.git`
 
 4. Compile `zerqavon-wallet-gui.app`
 

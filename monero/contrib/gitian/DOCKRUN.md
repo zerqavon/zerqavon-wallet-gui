@@ -1,7 +1,7 @@
 Quick Gitian building with docker
 =================================
 
-*Setup instructions for a Gitian build of Monero using Docker.*
+*Setup instructions for a Gitian build of Zerqavon Core using Docker.*
 
 Gitian supports other container mechanisms too but if you have a Debian or
 Ubuntu-based host the steps can be greatly simplified.
@@ -23,11 +23,11 @@ su $USER
 The final `su` command is needed to start a new shell with your new group membership,
 since the `usermod` command doesn't affect any existing sessions.
 
-You'll also need to clone the monero repository and navigate to the `contrib/gitian` directory:
+Clone the Zerqavon Core repository and navigate to `contrib/gitian`:
 
 ```bash
-git clone https://github.com/monero-project/monero.git
-cd monero/contrib/gitian
+git clone --recursive https://github.com/zerqavon/zerqavon-wallet-cli.git
+cd zerqavon-wallet-cli/contrib/gitian
 ```
 
 Other User Preparation
