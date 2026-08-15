@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 72">
+  <defs>
+    <linearGradient id="g" x1="4" y1="4" x2="67" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62F5D2"/><stop offset="1" stop-color="#4968F2"/>
+    </linearGradient>
+  </defs>
+  <circle cx="36" cy="36" r="33" fill="url(#g)"/>
+  <circle cx="36" cy="36" r="26" fill="#0B1624"/>
+  <path fill="url(#g)" d="M22 20h31v8L34 44h20v9H19v-8l19-16H22z"/>
+  <text x="82" y="50" fill="#F4FAFF" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="3">ZERQAVON</text>
+</svg>

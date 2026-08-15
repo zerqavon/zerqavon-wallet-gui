@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Zerqavon GUI
+GenericName=Cryptocurrency wallet
+Comment=Zerqavon GUI
+Exec=zerqavon-wallet-gui
+Type=Application
+Terminal=false
+Categories=Network;Qt;Finance;Office;
+Icon=org.zerqavon.Zerqavon
+StartupNotify=true
