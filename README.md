@@ -12,6 +12,14 @@ The GUI is built with Qt/QML and includes the Zerqavon core backend under the `m
 - CLI and daemon: https://github.com/zerqavon/zerqavon-wallet-cli
 - CPU miner: https://github.com/zerqavon/miner
 
+## Downloads
+
+The verified Windows x64 GUI package is available here:
+
+https://github.com/zerqavon/zerqavon-wallet-gui/releases/latest
+
+Verify the package with `SHA256SUMS-GUI.txt`. Linux and macOS GUI packages are not yet release-ready; their inherited CI jobs are being rebuilt.
+
 ## Clone the correct repository
 
 ```bash
@@ -99,4 +107,3 @@ Wallet files are stored in the location selected by the user.
 ## License and upstream attribution
 
 See [LICENSE](LICENSE). Zerqavon GUI and its embedded core backend are derived from upstream Monero software. Original copyright notices and contributor attribution remain in the source tree.
-
