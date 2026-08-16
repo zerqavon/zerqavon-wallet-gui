@@ -17,7 +17,7 @@ option(WITH_SCANNER "Enable webcam QR scanner" OFF)
 option(WITH_DESKTOP_ENTRY "Ask to install desktop entry on first startup" ON)
 option(WITH_UPDATER "Enable the Zerqavon update service (not available pre-genesis)" OFF)
 option(DEV_MODE "Use the latest Zerqavon core sources on build" OFF)
-set(ZERQAVON_CORE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/../source" CACHE PATH "Path to the Zerqavon core source tree")
+set(ZERQAVON_CORE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/monero" CACHE PATH "Path to the Zerqavon core source tree")
 cmake_dependent_option(QML_TESTS "Build QML tests" ON "NOT STATIC;NOT ANDROID;NOT IOS" OFF)
 
 if(DEV_MODE)
