@@ -45,6 +45,13 @@ jobs:
       run: DEV_MODE=ON make release
     - name: test qml
       run: xvfb-run -a build/release/bin/zerqavon-wallet-gui --test-qml
+    - uses: actions/upload-artifact@v4
+      with:
+        name: zerqavon-gui-ubuntu-x64
+        path: |
+          build/release/bin/zerqavon-wallet-gui
+          build/release/bin/zerqavond
+        if-no-files-found: error
 
   build-windows:
     runs-on: windows-latest
@@ -72,6 +79,11 @@ jobs:
       working-directory: build/release
     - name: test qml
       run: build/release/bin/zerqavon-wallet-gui --test-qml -o test.log,txt || { rc=$?; cat test.log; exit "$rc"; }
+    - uses: actions/upload-artifact@v4
+      with:
+        name: zerqavon-gui-windows-x64
+        path: build/release/bin
+        if-no-files-found: error
 
   macos-bundle:
     runs-on: macos-15
