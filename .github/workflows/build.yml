@@ -81,6 +81,27 @@ jobs:
     - name: deploy
       run: cmake --build . --target deploy
       working-directory: build/release
+    - name: package missing runtime DLLs
+      run: |
+        for file in build/release/bin/*.exe build/release/bin/*.dll; do
+          [ -f "$file" ] || continue
+          ldd "$file" | awk '/=>/ { print $3 }' | while read -r dep; do
+            if [ -f "$dep" ] && [[ "$dep" == "$MSYSTEM_PREFIX"/bin/* ]]; then
+              cp -f "$dep" build/release/bin/
+            fi
+          done
+        done
+        for dll in libunbound-8.dll; do
+          if [ -f "$MSYSTEM_PREFIX/bin/$dll" ]; then
+            cp -f "$MSYSTEM_PREFIX/bin/$dll" build/release/bin/
+          fi
+        done
+        if [ -d /c/Windows/System32/downlevel ]; then
+          cp -f /c/Windows/System32/downlevel/api-ms-win-crt-*.dll build/release/bin/ || true
+        fi
+        if [ -f /c/Windows/System32/ucrtbase.dll ]; then
+          cp -f /c/Windows/System32/ucrtbase.dll build/release/bin/
+        fi
     - name: test qml
       run: build/release/bin/zerqavon-wallet-gui --test-qml -o test.log,txt || { rc=$?; cat test.log; exit "$rc"; }
     - uses: actions/upload-artifact@v4
