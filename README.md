@@ -2,7 +2,7 @@
 
 Official graphical wallet source code for the Zerqavon network.
 
-The GUI is built with Qt/QML and includes the Zerqavon core backend under the `monero/` directory. That directory name is retained for upstream build compatibility; its presence does not mean users should clone or build Monero separately.
+The GUI is built with Qt/QML and uses the official Zerqavon CLI repository as its core backend. The two repositories must be cloned next to each other as `zerqavon-wallet-gui/` and `source/`; the inherited `monero/` directory is not used for official Zerqavon builds.
 
 ## Official links
 
@@ -18,20 +18,16 @@ The verified Windows x64 GUI package is available here:
 
 https://github.com/zerqavon/zerqavon-wallet-gui/releases/latest
 
-Verify the package with `SHA256SUMS-GUI.txt`. Linux and macOS GUI packages are not yet release-ready; their inherited CI jobs are being rebuilt.
+Verify release packages with the accompanying `SHA256SUMS.txt` file.
 
 ## Clone the correct repository
 
 ```bash
-git clone --recursive https://github.com/zerqavon/zerqavon-wallet-gui.git
+mkdir zerqavon-build
+cd zerqavon-build
+git clone https://github.com/zerqavon/zerqavon-wallet-gui.git
+git clone https://github.com/zerqavon/zerqavon-wallet-cli.git source
 cd zerqavon-wallet-gui
-```
-
-If it was cloned without submodules:
-
-```bash
-git submodule sync --recursive
-git submodule update --init --recursive
 ```
 
 Use the Zerqavon `main` branch:
@@ -39,7 +35,8 @@ Use the Zerqavon `main` branch:
 ```bash
 git checkout main
 git pull --ff-only origin main
-git submodule update --init --recursive
+git -C ../source checkout main
+git -C ../source pull --ff-only origin main
 ```
 
 Do not clone `monero-project/monero-gui` or check out a Monero release tag. Those commands build upstream Monero GUI, not Zerqavon.
@@ -78,7 +75,10 @@ Generated files are placed below the `build/` directory.
 The Windows build uses an MSYS2/MinGW-w64 Qt 5 toolchain. After installing the required compiler, CMake, Ninja, Qt and Zerqavon Core dependencies in the 64-bit MinGW environment:
 
 ```bash
-git clone --recursive https://github.com/zerqavon/zerqavon-wallet-gui.git
+mkdir zerqavon-build
+cd zerqavon-build
+git clone https://github.com/zerqavon/zerqavon-wallet-gui.git
+git clone https://github.com/zerqavon/zerqavon-wallet-cli.git source
 cd zerqavon-wallet-gui
 make release-win64 -j"$(nproc)"
 ```
@@ -106,4 +106,4 @@ Wallet files are stored in the location selected by the user.
 
 ## License and upstream attribution
 
-See [LICENSE](LICENSE). Zerqavon GUI and its embedded core backend are derived from upstream Monero software. Original copyright notices and contributor attribution remain in the source tree.
+See [LICENSE](LICENSE). Zerqavon GUI and Zerqavon Core are derived from upstream Monero software. Original copyright notices and contributor attribution remain in the source trees.
