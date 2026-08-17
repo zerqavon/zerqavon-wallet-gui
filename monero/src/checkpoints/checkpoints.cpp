@@ -182,6 +182,14 @@ namespace cryptonote
 
   bool checkpoints::init_default_checkpoints(network_type nettype)
   {
+    // Zerqavon has its own genesis and chain history. Monero's hard-coded
+    // checkpoints must never be applied to any Zerqavon network.
+    //
+    // If stale checkpoints are loaded here, fresh nodes can reject valid
+    // Zerqavon blocks during sync and eventually ban good seed/peer nodes.
+    (void)nettype;
+    return true;
+
     if (nettype == TESTNET)
     {
       ADD_CHECKPOINT2(0,     "48ca7cd3c8de5b6a4d53d2861fbdaedca141553559f9be9520068053cda8430b", "0x1");
